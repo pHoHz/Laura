@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+
+# Rust / Tauri build output & generated schemas
+src-tauri/target/
+src-tauri/gen/
+
+# Local databases, secrets & logs
+.env
+.env.*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+*.key
+*.pem
+
+# Browser bridge persistent profiles (contain login cookies/sessions)
+bridge/profile/
+bridge/ds-profile/
+bridge/*-profile/
+
+# Temp screenshots at repo root
+/*.png
+/*.jpg
+/*.jpeg
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
