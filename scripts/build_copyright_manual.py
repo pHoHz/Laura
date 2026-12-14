@@ -301,7 +301,7 @@ def build_form_draft():
 
     h2(doc, "网上申请操作步骤")
     steps = [
-        "1. 打开中国版权保护中心网上登记系统：https://register.ccopyright.com.cn/ ，注册个人账号并完成身份证实名认证（通常 1–3 个工作日审核）。",
+        "1. 打开中国版权保护中心网上登记系统登录页：https://register.ccopyright.com.cn/login.html （注意：直接访问不带路径的根域名会被 WAF 拦截为 403，也可先打开官网 https://www.ccopyright.com.cn/ 再点“登记入口”），注册个人账号并完成身份证实名认证（通常 1–3 个工作日审核）。",
         "2. 进入“计算机软件著作权登记申请（R11）”，按上表填写软件信息与申请人信息（著作权人姓名、身份证号须与实名认证一致）。",
         "3. 上传鉴别材料：①《Laura_V1.0_源程序.pdf》（共 60 页）；②《Laura_V1.0_使用说明书.pdf》（含封面与截图，先将封面著作权人替换为你的真实姓名后再导出 PDF）。",
         "4. 确认信息无误后提交，在线打印《计算机软件著作权登记申请表》签章页，申请人亲笔签名后按系统要求上传扫描件或邮寄。",
@@ -316,5 +316,8 @@ def build_form_draft():
 
 
 if __name__ == "__main__":
-    build_manual()
+    if (SHOTS / "01_workspace.png").exists():
+        build_manual()
+    else:
+        print("Screenshots not found, skipping manual rebuild (existing manual files kept).")
     build_form_draft()
