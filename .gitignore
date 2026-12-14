@@ -29,6 +29,10 @@ bridge/*-profile/
 /*.jpg
 /*.jpeg
 
+# Copyright build output & Python cache
+copyright_out/
+__pycache__/
+
 # OS / editor files
 .DS_Store
 Thumbs.db
