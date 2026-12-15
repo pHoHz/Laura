@@ -250,10 +250,11 @@ export function mountWorkflow3D(
   let layoutSize = { width: 6.6 * S, height: 4.0 * S };
   const layoutCenter = new THREE.Vector3(-1.2 * S, -0.6 * S, 0);
 
+  const CONSOLE_FOLLOW_DIST = 6.2 * S;
+  const spaceAnchor = new THREE.Vector3(-1.2 * S, -3.75 * S, 2.4 * S);
   const consoleGroup = new THREE.Group();
   consoleGroup.rotation.order = "YXZ";
-  consoleGroup.position.set(-1.2 * S, -3.75 * S, 2.4 * S);
-  const consoleTargetPos = consoleGroup.position.clone();
+  consoleGroup.position.set(-1.2 * S, -4.8 * S, 8.6 * S);
   scene.add(consoleGroup);
   let consoleCollapsed = false;
 
@@ -452,6 +453,19 @@ export function mountWorkflow3D(
   let downY = 0;
   let downBtn = -1;
 
+  const consoleYOffset = () => (consoleCollapsed ? -1.84 * S : -0.88 * S);
+
+  const snapConsoleToCamera = () => {
+    const fx = -Math.sin(lookYaw);
+    const fz = -Math.cos(lookYaw);
+    consoleGroup.position.set(
+      camera.position.x + fx * CONSOLE_FOLLOW_DIST,
+      camera.position.y + consoleYOffset(),
+      camera.position.z + fz * CONSOLE_FOLLOW_DIST
+    );
+    consoleGroup.rotation.set(0, lookYaw, 0);
+  };
+
   const respawn = () => {
     velocityY = 0;
     onGround = true;
@@ -460,7 +474,8 @@ export function mountWorkflow3D(
     lookPitch = 0.12;
     camera.quaternion.setFromEuler(lookEuler.set(lookPitch, lookYaw, 0, "YXZ"));
     const backDist = Math.max(8.2 * S, layoutSize.height * 1.15 + 3.5 * S);
-    camera.position.set(consoleTargetPos.x, groundY + EYE_HEIGHT, consoleTargetPos.z + backDist);
+    camera.position.set(spaceAnchor.x, groundY + EYE_HEIGHT, spaceAnchor.z + backDist);
+    snapConsoleToCamera();
   };
 
   const resetView = () => {
@@ -642,17 +657,17 @@ export function mountWorkflow3D(
     if (moving || links.length > 0) {
       for (const l of links) updateLinkGeometry(l);
     }
-    consoleGroup.position.lerp(consoleTargetPos, 0.08);
-    const cdx = camera.position.x - consoleGroup.position.x;
-    const cdz = camera.position.z - consoleGroup.position.z;
-    const targetYaw = Math.atan2(cdx, cdz);
-    let dyaw = targetYaw - consoleGroup.rotation.y;
-    dyaw = Math.atan2(Math.sin(dyaw), Math.cos(dyaw));
-    consoleGroup.rotation.y += dyaw * 0.12;
-    consoleGroup.rotation.x = 0;
+    const fx = -Math.sin(lookYaw);
+    const fz = -Math.cos(lookYaw);
+    consoleGroup.position.set(
+      camera.position.x + fx * CONSOLE_FOLLOW_DIST,
+      camera.position.y + consoleYOffset(),
+      camera.position.z + fz * CONSOLE_FOLLOW_DIST
+    );
+    consoleGroup.rotation.set(0, lookYaw, 0);
 
     camera.getWorldDirection(tmpVecA);
-    consoleGroup.visible = tmpVecB.copy(consoleGroup.position).sub(camera.position).dot(tmpVecA) > 40;
+    consoleGroup.visible = tmpVecB.copy(consoleGroup.position).sub(camera.position).dot(tmpVecA) > 20;
     entries.forEach((e) => {
       e.group.visible = tmpVecB.copy(e.group.position).sub(camera.position).dot(tmpVecA) > 40;
     });
@@ -667,8 +682,8 @@ export function mountWorkflow3D(
     const layout = computeLayout(nodes);
     layoutSize = { width: layout.width, height: layout.height };
     layoutCenter.copy(layout.center);
-    consoleTargetPos.set(layout.center.x, layout.center.y - layout.height / 2 - 1.15 * S, 2.4 * S);
-    grid.position.y = consoleTargetPos.y - 1.38 * S;
+    spaceAnchor.set(layout.center.x, layout.center.y - layout.height / 2 - 1.15 * S, 2.4 * S);
+    grid.position.y = spaceAnchor.y - 1.38 * S;
     groundY = grid.position.y;
     if (onGround) camera.position.y = groundY + EYE_HEIGHT;
 
