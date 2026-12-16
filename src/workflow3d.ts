@@ -307,7 +307,15 @@ export function mountWorkflow3D(
   new GLTFLoader().load("sparrow.glb", (gltf) => {
     const model = gltf.scene;
     model.traverse((o) => {
-      if (o instanceof THREE.Mesh) o.frustumCulled = false;
+      if (o instanceof THREE.Mesh) {
+        o.frustumCulled = false;
+        o.geometry.computeVertexNormals();
+        o.material = new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          roughness: 0.85,
+          metalness: 0.0,
+        });
+      }
     });
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
