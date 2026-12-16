@@ -251,6 +251,7 @@ export function mountWorkflow3D(
   const layoutCenter = new THREE.Vector3(-1.2 * S, -0.6 * S, 0);
 
   const CONSOLE_FOLLOW_DIST = 6.2 * S;
+  const CONSOLE_TILT = -0.4;
   const spaceAnchor = new THREE.Vector3(-1.2 * S, -3.75 * S, 2.4 * S);
   const consoleGroup = new THREE.Group();
   consoleGroup.rotation.order = "YXZ";
@@ -463,7 +464,7 @@ export function mountWorkflow3D(
       camera.position.y + consoleYOffset(),
       camera.position.z + fz * CONSOLE_FOLLOW_DIST
     );
-    consoleGroup.rotation.set(0, lookYaw, 0);
+    consoleGroup.rotation.set(CONSOLE_TILT, lookYaw, 0);
   };
 
   const respawn = () => {
@@ -664,7 +665,7 @@ export function mountWorkflow3D(
       camera.position.y + consoleYOffset(),
       camera.position.z + fz * CONSOLE_FOLLOW_DIST
     );
-    consoleGroup.rotation.set(0, lookYaw, 0);
+    consoleGroup.rotation.set(CONSOLE_TILT, lookYaw, 0);
 
     camera.getWorldDirection(tmpVecA);
     consoleGroup.visible = tmpVecB.copy(consoleGroup.position).sub(camera.position).dot(tmpVecA) > 20;
