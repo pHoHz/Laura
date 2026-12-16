@@ -108,6 +108,7 @@ body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden; }
   box-shadow: 0 14px 36px rgba(239,68,68,.12);
   display: flex; flex-direction: column; pointer-events: auto; user-select: none; overflow: visible;
 }
+.wf3d-console-title { margin-left: 74px; }
 .wf3d-console-head {
   display: flex; align-items: center; gap: 8px; padding: 5px 10px 5px 12px;
   background: rgba(255,245,245,.72); border-bottom: 1px solid rgba(254,226,226,.8); border-radius: 10px 10px 0 0; flex-shrink: 0;

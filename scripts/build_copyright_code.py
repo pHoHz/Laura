@@ -60,7 +60,7 @@ def strip_rust_tests(text: str) -> str:
 def sanitize(line: str) -> str:
     line = line.replace("F:\\code\\ai-router", "D:\\projects\\laura")
     line = line.replace("F:/code/ai-router", "D:/projects/laura")
-    line = line.replace("Administrator", "user")
+    line = re.sub(r"[Aa]dministrator", "user", line)
     line = re.sub(r"ark-[0-9a-fA-F-]{12,}", "ark-********", line)
     line = re.sub(r"sk-[A-Za-z0-9]{16,}", "sk-********", line)
     return line.rstrip()

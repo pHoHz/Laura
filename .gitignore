@@ -33,6 +33,9 @@ bridge/*-profile/
 copyright_out/
 __pycache__/
 
+# 3D mascot generation workspace (input photo, intermediates)
+mascot3d/
+
 # OS / editor files
 .DS_Store
 Thumbs.db

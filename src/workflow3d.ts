@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { CSS3DObject, CSS3DRenderer } from "three/examples/jsm/renderers/CSS3DRenderer.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { WorkflowNode } from "./api";
 
 const S = 100;
@@ -302,6 +303,27 @@ export function mountWorkflow3D(
   );
   consoleFrame.position.set(0, 0, -2.6);
   consoleGroup.add(consoleFrame);
+
+  new GLTFLoader().load("sparrow.glb", (gltf) => {
+    const model = gltf.scene;
+    model.traverse((o) => {
+      if (o instanceof THREE.Mesh) o.frustumCulled = false;
+    });
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    model.scale.setScalar((1.0 * S) / (size.y || 1));
+    const box2 = new THREE.Box3().setFromObject(model);
+    model.position.set(
+      -(box2.min.x + box2.max.x) / 2,
+      -box2.min.y,
+      -(box2.min.z + box2.max.z) / 2
+    );
+    const perch = new THREE.Group();
+    perch.add(model);
+    perch.position.set(-2.62 * S, 1.14 * S, 0.05 * S);
+    perch.rotation.x = -CONSOLE_TILT;
+    consoleGroup.add(perch);
+  });
 
   const inputEl = consoleEl.querySelector(".wf3d-console-input") as HTMLTextAreaElement;
   const msgsEl = consoleEl.querySelector(".wf3d-console-msgs") as HTMLElement;
